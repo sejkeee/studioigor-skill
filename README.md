@@ -15,6 +15,13 @@ A game studio inside Claude Code: from "I want to make a racing game" to a playa
 
 </div>
 
+> **Codex adaptation.** This fork has a Codex entrypoint in
+> [SKILL.md](SKILL.md) and environment guidance in
+> [references/codex-environment.md](references/codex-environment.md).
+> Install the repository at `~/.codex/skills/studioigor` and work from the game
+> directory. `autopilot.py` and `envcheck.py` remain legacy Claude Code helpers
+> and are not used in Codex.
+
 ## Install in one prompt
 
 Send this prompt to your agent (Claude Code recommended, but works with others):

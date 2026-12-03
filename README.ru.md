@@ -15,6 +15,13 @@
 
 </div>
 
+> **Адаптация для Codex.** Этот форк содержит рабочую инструкцию в
+> [SKILL.md](SKILL.md) и описание настройки в
+> [references/codex-environment.md](references/codex-environment.md).
+> Для Codex установите репозиторий в `~/.codex/skills/studioigor` и начните
+> работу из папки игры. Скрипты `autopilot.py` и `envcheck.py` остаются
+> инструментами исходной версии для Claude Code и в Codex не используются.
+
 ## Установка одним промптом
 
 Отправьте этот промпт вашему агенту (рекомендуется Claude Code, но работает и с другими):

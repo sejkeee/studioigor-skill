@@ -6,7 +6,7 @@ and change it without things drifting apart: the pipeline survives /clear,
 a new session and a month-long break.
 
 Commands (the project root is searched upward from the current folder, or --root):
-  init <root> --name "Name"          create .studioigor/, git, CLAUDE.md, studio roles
+  init <root> --name "Name"          create .studioigor/, git and studio state
   status [--full] [--no-run]         where we are, what's open, what's next (read FIRST)
   decide "decision" --by user|agent --why "…" [--options "…"] [--phase N]
   tick "<part of the gate text>" [--phase N] [--reopen | --skip "why" | --block "why"]
@@ -43,7 +43,7 @@ FIELD = re.compile(r"^([A-Z][A-Z ]+):[ \t]*(.*)$", re.M)
 
 HINT = {
     0: ("check git and move on to the idea", "SKILL.md"),
-    1: ("idea interview: 2–3 AskUserQuestion rounds → pitch card for approval",
+    1: ("idea interview → pitch card for approval",
         "references/interview.md, design.md, narrative.md"),
     2: ("3–5 style directions → refs.py downloads references → board.py board → feedback → "
         "narrow down until locked → ART_BIBLE.md", "references/style.md"),
@@ -84,7 +84,7 @@ OVERHEAD = re.compile(r"^(\.studioigor/|\.claude/|docs?/|tools/|\.git)|\.md$|(^|
                       r"spec)/|[._-](test|spec)\.[a-z]+$|Tests?\.cs$", re.I)
 
 IGNORE = {
-    "base": [".DS_Store", ".claude/worktrees/", f"{ST}/captures/", f"{ST}/refs/**/*.jpg", f"{ST}/refs/**/*.jpeg",
+    "base": [".DS_Store", f"{ST}/captures/", f"{ST}/refs/**/*.jpg", f"{ST}/refs/**/*.jpeg",
              f"{ST}/refs/**/*.png", f"{ST}/refs/**/*.webp", f"{ST}/refs/**/*.gif",
              f"{ST}/refs/**/*.mp4", f"{ST}/refs/**/*.webm", f"{ST}/boards/**/*.png",
              f"{ST}/boards/**/*.jpg", f"{ST}/boards/**/*.mp4", f"{ST}/gauntlet/**/*.png",
@@ -458,29 +458,6 @@ def cmd_init(a) -> int:
                          f"branch (git switch -c studioigor) and merge into {br} only with the user's consent")
     add_ignore(root, "base")
 
-    cl_tpl = TEMPLATES / "project" / "CLAUDE.md"
-    cl = root / "CLAUDE.md"
-    if cl_tpl.is_file():
-        body = read(cl_tpl).replace("{name}", a.name).replace("{skill}", str(SKILL))
-        if not cl.exists():
-            cl.write_text(body, encoding="utf-8")
-            notes.append("CLAUDE.md created")
-        elif "studioigor" not in read(cl):
-            with cl.open("a", encoding="utf-8") as fh:
-                fh.write("\n\n" + body)
-            notes.append("CLAUDE.md extended with the studioigor block")
-    agents = TEMPLATES / "agents"
-    if agents.is_dir():
-        dst = root / ".claude" / "agents"
-        dst.mkdir(parents=True, exist_ok=True)
-        n = 0
-        for f in sorted(agents.glob("*.md")):
-            if not (dst / f.name).exists():
-                (dst / f.name).write_text(read(f).replace("{skill}", str(SKILL)), encoding="utf-8")
-                n += 1
-        if n:
-            notes.append(f"studio roles: {n} files in .claude/agents/ (available in a new session)")
-
     print(f"studioigor — project \"{a.name}\": {root}")
     if created:
         print(f"  created in {ST}/: {', '.join(created)}")
@@ -490,7 +467,7 @@ def cmd_init(a) -> int:
         print(f"  {n}")
     register(a.name, root)
     print(f"\nNext: cd {root} && python3 {Path(__file__).resolve()} status")
-    print("  (all studio.py commands find the project from the current folder; next time start claude from here)")
+    print("  (all studio.py commands find the project from the current folder; resume Codex from here)")
     if fresh_repo:
         print("Then the first commit: studio.py commit \"studioigor: project start\"")
     return 0
