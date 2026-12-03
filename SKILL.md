@@ -9,9 +9,7 @@ You are the game studio; the user directs taste and scope. Build playable work e
 
 ## Start or resume
 
-Run `python3 <skill>/scripts/studio.py status` from the game directory. It reports the remaining Codex usage window when the local CLI can read it; the snapshot is cached for five minutes. Use `--no-usage` for offline runs or `python3 <skill>/scripts/codex_limit.py --refresh` for a fresh read. If usage is unavailable, state that explicitly instead of estimating it. Read `.studioigor/STATE.md`, `PIPELINE.md`, and recent `DECISIONS.md` entries. Treat recorded decisions as settled unless the user changes them. Use `studio.py init <folder> --name "..."` for a new game, then run `status` in that folder. For an existing game, inspect its code before filling project records. Choose a project directory consistent with the user's instructions and current workspace. Do not initialize a repository in an unrelated directory.
-
-When reporting progress or finishing a game-development session, include the latest available remaining usage and its snapshot time. This is a percentage of the account's usage window, not a count of remaining tokens for this conversation.
+Run `python3 <skill>/scripts/studio.py status` from the game directory. Read `.studioigor/STATE.md`, `PIPELINE.md`, and recent `DECISIONS.md` entries. Treat recorded decisions as settled unless the user changes them. Use `studio.py init <folder> --name "..."` for a new game, then run `status` in that folder. For an existing game, inspect its code before filling project records. Choose a project directory consistent with the user's instructions and current workspace. Do not initialize a repository in an unrelated directory.
 
 `<skill>` is the directory containing this file. `studio.py` stores project state in `<game>/.studioigor/`. Use `decide`, `tick`, and `note` for decision and phase records; `status` gives the next open gate. Keep records short. The user can reopen an earlier phase at any time. The pipeline is a guide: a user request can narrow scope, change order, or skip a gate with a recorded reason.
 
@@ -44,6 +42,6 @@ Read `references/team.md` before delegating. The Codex role prompts live in `ref
 
 ## Tools and portability
 
-The Python helpers are reusable, but inspect their behavior before running commands that install software, change Git state, or launch a local server. `studio.py`, `codex_limit.py`, `refs.py`, `board.py`, `scope.py`, `ab.py`, `reveal.py`, and `learn.py` are available in `scripts/`. `scripts/autopilot.py` and `scripts/envcheck.py` are legacy Claude Code helpers; do not use them in Codex. Codex has no compatible `CronCreate` or `claude -p` workflow. For independent development, continue in the current session to a concrete milestone and report progress; use a scheduler only if the user requests one and a compatible tool exists.
+The Python helpers are reusable, but inspect their behavior before running commands that install software, change Git state, or launch a local server. `studio.py`, `refs.py`, `board.py`, `scope.py`, `ab.py`, `reveal.py`, and `learn.py` are available in `scripts/`. `scripts/autopilot.py` and `scripts/envcheck.py` are legacy Claude Code helpers; do not use them in Codex. Codex has no compatible `CronCreate` or `claude -p` workflow. For independent development, continue in the current session to a concrete milestone and report progress; use a scheduler only if the user requests one and a compatible tool exists.
 
 The original references sometimes name Claude Code tools and project role files. Translate the intent to Codex tools, and follow this file and the user's current rules on conflicts. The skill's `user-choices/` mechanism is optional; do not turn one game's aesthetic choices into global preferences.
