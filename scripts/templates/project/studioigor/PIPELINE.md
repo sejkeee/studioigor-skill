@@ -39,7 +39,7 @@ files: ENV.md
 - [ ] research of the best engine setup done — check: test -s .studioigor/research/environment.md
 - [ ] required engine, CLI, capture and export tools installed and verified — check: manual
 - [ ] any chosen Codex editor integration works, or CLI workflow verified — check: manual
-- [ ] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
+- [ ] hello project: TEST, optional CHECK, and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
 - [ ] user saw the project running on their machine — check: user
 
 ## Phase 5 — Assets and look-dev

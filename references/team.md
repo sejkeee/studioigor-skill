@@ -6,7 +6,7 @@ Read this before delegating game work. The lead agent owns the user conversation
 
 The lead normally works alone. Delegate when two or three tasks can proceed independently on different files, when a specialist can review a milestone with fresh context, or when a long mechanical task can run while the lead does other work. Do not delegate a short task merely to fill a role. Do not parallelize dependent mechanics, shared configuration, main scene or player controller changes, the user's playtest loop, or live editor operations. Prepare interfaces and common files yourself before splitting work. At most three executors may run concurrently, and the lead reserves one of the four agent slots.
 
-Use the model selected for the lead for coding and creative work. A cheaper available model may handle bounded mechanical work such as reference collection or file conversion when the prompt and outcome are easy to verify. The lead cannot change its own model from the skill. Do not build an agent hierarchy; executors do not spawn agents.
+Use the model selected for the lead for coding and creative work. A cheaper available model may handle bounded mechanical work such as reference collection or file conversion when the prompt and outcome are easy to verify. If the Codex agent tool supports per-agent reasoning effort, use higher effort for costly architecture or concept decisions and difficult bugs, and lower effort for routine tasks with clear checks. The lead cannot change its own model or effort from the skill. Do not build an agent hierarchy; executors do not spawn agents.
 
 ## Responsibilities and roles
 
@@ -40,7 +40,7 @@ Goal: <one concrete playable or reviewable outcome>.
 Context: <the needed design, art, mechanic and relevant file paths>.
 Acceptance: <observable behaviors, frame or build evidence>.
 May edit: <exact paths>. Shared and .studioigor state files are excluded unless named.
-Commands: RUN ..., TEST ..., BUILD ..., CAPTURE ... from .studioigor/ENV.md.
+Commands: RUN ..., TEST ..., optional CHECK ..., BUILD ..., CAPTURE ... from .studioigor/ENV.md.
 Prepare: <import, npm ci, git lfs pull or none>.
 Use the worktree as workdir for every command. Do not touch the main checkout.
 Do not ask the user, push, publish, use the live editor, or spawn agents.
@@ -71,6 +71,6 @@ Reviewers use `VERDICT: OK | FIXES | NOT ASSESSED` and up to five evidence-backe
 
 ## Specialist review
 
-For a key frame, look-dev scene, mechanic gym, vertical slice or release candidate, a fresh agent can review against the art bible or acceptance criteria. Give it artifacts and the bar without your intended conclusion. Ask it to find observable problems. It returns `OK`, `FIXES`, or `NOT ASSESSED`; inability to inspect is not approval. One reviewer per milestone is enough. Its review does not replace the user's playtest.
+For a key frame, look-dev scene, mechanic gym, vertical slice or release candidate, a fresh agent can review against the art bible or acceptance criteria. Give it captures, compact metrics and the bar without your intended conclusion; visual critics need no source code. Ask it to find observable problems. It returns `OK`, `FIXES`, or `NOT ASSESSED`; inability to inspect is not approval. One reviewer per milestone is enough. Its review does not replace the user's playtest.
 
 Keep prompts concise: give a short context summary and only the files needed. The lead integrates findings; executors do not modify project decisions. Agents can be resumed with feedback rather than replaced when their first pass is incomplete.

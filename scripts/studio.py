@@ -11,7 +11,7 @@ Commands (the project root is searched upward from the current folder, or --root
   decide "decision" --by user|agent --why "…" [--options "…"] [--phase N]
   tick "<part of the gate text>" [--phase N] [--reopen | --skip "why" | --block "why"]
   note "what was done" "what's next" session log + the "Now" block in STATE.md
-  verify                             run TEST and CAPTURE from ENV.md → VERIFIED: yes
+  verify                             run TEST, optional CHECK, and CAPTURE from ENV.md → VERIFIED: yes
   mechanics [--check]                mechanics table and the next step for each
   gitignore <engine> [--lfs]         add a .gitignore block for the engine (+ git-lfs)
   commit "message" [--body "…"] [--tag name]   git add -A + commit. Never pushes.
@@ -788,8 +788,10 @@ def cmd_verify(a) -> int:
     envp = root / ST / "ENV.md"
     env = read(envp)
     fails = []
-    for name in ("TEST", "CAPTURE"):
+    for name in ("TEST", "CHECK", "CAPTURE"):
         c = field(env, name)
+        if name == "CHECK" and not c:
+            continue
         if not c or PLACEHOLDER.search(c):
             fails.append(f"{name}: command not recorded in ENV.md")
             continue

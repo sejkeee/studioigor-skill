@@ -13,6 +13,10 @@ Run `python3 <skill>/scripts/studio.py status` from the game directory. Read `.s
 
 `<skill>` is the directory containing this file. `studio.py` stores project state in `<game>/.studioigor/`. Use `decide`, `tick`, and `note` for decision and phase records; `status` gives the next open gate. Keep records short. The user can reopen an earlier phase at any time. The pipeline is a guide: a user request can narrow scope, change order, or skip a gate with a recorded reason.
 
+## The production loop
+
+Read `references/feedback-loop.md` before the first playable implementation. For each phase: research uncertain facts, record short decisions, build something observable, run a repeatable check, inspect frames and numbers, then ask for the user's judgment where taste or fun is involved. A test result never substitutes for that judgment. Keep acceptance criteria observable: a command, a frame, a measured value, or the user's explicit answer. Commit the accepted step.
+
 ## How to collaborate
 
 - Research facts yourself. Ask for taste, scope, accounts, spending, or publishing decisions when needed. Use the available Codex user-input tool or normal conversation; present a clear recommendation and a way to delegate the choice to you. Do not ask again for a decision already made.
@@ -26,9 +30,9 @@ Run `python3 <skill>/scripts/studio.py status` from the game directory. Read `.s
 1. **Idea:** use `references/interview.md`, `design.md`, and `narrative.md`. Define the player fantasy, loop, camera, controls, progression, scope, and story. Present a compact pitch for the user's direction. Propose distinctive mechanics; implement those the user chooses.
 2. **Style:** use `references/style.md`. Gather real visual references and compare a few directions. Use image generation when useful. Record the chosen palette, forms, lighting, and visual rules in `ART_BIBLE.md`.
 3. **Platform and engine:** use `references/stack.md`. Research current platform and engine capabilities. Explain the tradeoffs for this game and record the choice in `TECH.md`. Follow any active project rules about stack or repository layout.
-4. **Environment:** use `references/codex-environment.md`. Install and verify only tools needed for the chosen game. Record working RUN, TEST, BUILD, CAPTURE, and EDITOR commands in `ENV.md`. `studio.py verify` runs TEST and CAPTURE when configured.
-5. **Assets and look development:** use `references/assets.md`. Plan assets and licenses, then make a representative scene and capture it before producing many assets.
-6. **Mechanics:** use `references/mechanics.md` and `code.md`. Build the core loop first. Give each important mechanic a small playable test scene with accessible tuning. Inspect a capture, let the user play, and lock the mechanic after feedback.
+4. **Environment:** use `references/codex-environment.md`. Install and verify only tools needed for the chosen game. Record working RUN, TEST, BUILD, CAPTURE, optional CHECK, and EDITOR commands in `ENV.md`. `studio.py verify` runs TEST, optional CHECK, and CAPTURE.
+5. **Assets and look development:** use `references/assets.md`. Plan assets and licenses. First block timing, camera and interaction with simple placeholders. Then make a representative scene in the intended quality and capture it before producing many assets.
+6. **Mechanics:** use `references/mechanics.md` and `code.md`. Build the core loop first. Give each important mechanic a small playable test scene with accessible tuning. Express feel targets as measurable ranges where useful. Inspect a capture and metrics, let the user play, and lock the mechanic after feedback.
 7. **Vertical slice:** use `references/production.md`. Join proven mechanics into a short complete loop with menu, goal, result, sound, and appropriate story delivery. Let the user play it.
 8. **Content:** use `references/production.md` and `narrative.md`. Create levels or encounters as data when practical. Make adjacent units differ meaningfully and playtest each batch.
 9. **Polish:** use `references/polish-release.md`. Fix the largest observed gap each round: feel, clarity, sound, visuals, performance, or first minutes. Stop when the user accepts the result.
