@@ -373,7 +373,7 @@ The ASSETS.md license registry — one line per pack or third-party asset, not p
   source: your own work, a registry line or generation.
 
 ## 16. Parallel production
-Hand out a batch of independent assets (12 kit pieces, 8 props) to tech artists (`.claude/agents/`; common
+Hand out a batch of independent assets (12 kit pieces, 8 props) to tech artists (`references/roles/tech-artist.md`; common
 rules — `team.md`).
 - **No more than 3 in parallel**, each in a worktree (`isolation: "worktree"`). Before launching,
   commit your own work: the palette, the adapted `example_prop.py` as the style reference, the look-dev scene.

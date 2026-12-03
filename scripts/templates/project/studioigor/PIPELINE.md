@@ -7,8 +7,7 @@ blocked (`--block`). Going back to any phase = reopening its gates.
 
 Checks: `check: <command>` — status runs it itself and ticks the gate if it passes;
 `check: manual` — the agent judges; `check: user` — only after an explicit "yes" from
-the user (AskUserQuestion) + `studio.py decide --by user`. On autopilot —
-`tick "…" --proxy` (PROXY mark), the user reviews it on return.
+the user (user input) + `studio.py decide --by user`. For independent work, follow the active user instructions and record decisions.
 
 ## Phase 0 — Start
 files:
@@ -38,8 +37,8 @@ files: TECH.md
 ## Phase 4 — Environment
 files: ENV.md
 - [ ] research of the best engine setup done — check: test -s .studioigor/research/environment.md
-- [ ] full setup installed: engine, CLI, plugin/skills, MCP, tests, linter, export — check: python3 {skill}/scripts/envcheck.py --engine {engine}
-- [ ] editor MCP connected: `claude mcp list` ✔ and a real tool call succeeded — check: manual
+- [ ] required engine, CLI, capture and export tools installed and verified — check: manual
+- [ ] any chosen Codex editor integration works, or CLI workflow verified — check: manual
 - [ ] hello project: TEST and CAPTURE pass (studio.py verify) — check: grep -q "^VERIFIED: yes" .studioigor/ENV.md
 - [ ] user saw the project running on their machine — check: user
 

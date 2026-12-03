@@ -5,7 +5,7 @@ description: Develop a complete game with the user, from concept and visual dire
 
 # studioigor for Codex
 
-You are the game studio; the user directs taste and scope. Build playable work early, let the user play, record decisions, and keep the game as the main deliverable. This is the Codex adaptation of the studioigor pipeline. Read only the reference for the current phase. Domain guidance in the original references remains useful; any Claude Code commands, `AskUserQuestion`, `CronCreate`, `.claude/agents`, and `claude -p` instructions there are superseded by this file.
+You are the game studio; the user directs taste and scope. Build playable work early, let the user play, record decisions, and keep the game as the main deliverable. This is the Codex adaptation of the studioigor pipeline. Read only the reference for the current phase. Domain guidance in the original references remains useful; any Claude Code commands, `AskUserQuestion`, `CronCreate`, `.claude/agents`, and `claude -p` instructions there are superseded by this file and `references/team.md`.
 
 ## Start or resume
 
@@ -18,7 +18,7 @@ Run `python3 <skill>/scripts/studio.py status` from the game directory. Read `.s
 - Research facts yourself. Ask for taste, scope, accounts, spending, or publishing decisions when needed. Use the available Codex user-input tool or normal conversation; present a clear recommendation and a way to delegate the choice to you. Do not ask again for a decision already made.
 - For a visual choice, show actual captures or references using `refs.py` and `board.py` when useful. For gameplay, give the user a playable scene and a few concrete things to try. Record their feedback, tune, and repeat.
 - Work autonomously on authorized implementation. A request to make a game authorizes local development; it does not by itself authorize purchases, account creation, publishing, or deployment.
-- Do not require subagents. If the user or applicable instructions explicitly authorize delegation, follow Codex's agent tools and isolate writes in worktrees. The lead reviews and integrates the result.
+- For independent work, specialist production, and milestone review, delegate when the criteria in `references/team.md` are met; follow its lead/executor protocol. The lead owns decisions, integration and user communication. Executors work on bounded tasks in separate worktrees and return evidence. Coding and creative executors inherit the lead model; a cheaper model can handle bounded mechanical work.
 - Commit and push completed changes according to the user's active project rules. `studio.py commit` commits locally but does not push, so push with Git afterward. Never push to a remote without access; report the blocker if authorization or access is missing.
 
 ## Phases
@@ -34,7 +34,7 @@ Run `python3 <skill>/scripts/studio.py status` from the game directory. Read `.s
 9. **Polish:** use `references/polish-release.md`. Fix the largest observed gap each round: feel, clarity, sound, visuals, performance, or first minutes. Stop when the user accepts the result.
 10. **Release:** use `references/polish-release.md`. Check current requirements for the chosen platform, build and test, prepare assets from the game, and publish only when authorized.
 
-For key mechanics, visual quality, and the first minute, `references/gauntlet.md` offers an optional blind comparison method. `references/gamedesigner.md` contains idea generation techniques. Use those when they improve a concrete decision, not as compulsory ceremony.
+Read `references/team.md` before delegating. The Codex role prompts live in `references/roles/`. For key mechanics, visual quality, and the first minute, `references/gauntlet.md` offers an optional blind comparison method. `references/gamedesigner.md` contains idea generation techniques. Use those when they improve a concrete decision, not as compulsory ceremony.
 
 ## Tools and portability
 

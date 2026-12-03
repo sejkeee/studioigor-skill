@@ -175,7 +175,7 @@ def find_root(start: Path | None = None) -> Path:
         for r in below:
             if r not in [x for _, x in projs]:
                 msg.append(f"  {r.name}: {r}")
-        msg.append("Several and unclear which one — ask the user (AskUserQuestion).")
+        msg.append("Several and unclear which one — ask the user.")
     msg.append("New project: studio.py init <folder> --name \"Name\"")
     sys.exit("\n".join(msg))
 
