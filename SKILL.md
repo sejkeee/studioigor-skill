@@ -38,6 +38,8 @@ Read `references/feedback-loop.md` before the first playable implementation. For
 9. **Polish:** use `references/polish-release.md`. Fix the largest observed gap each round: feel, clarity, sound, visuals, performance, or first minutes. Stop when the user accepts the result.
 10. **Release:** use `references/polish-release.md`. Check current requirements for the chosen platform, build and test, prepare assets from the game, and publish only when authorized.
 
+For incremental, idle, or clicker games, read [the incremental game design guide](references/incremental-games.md) when shaping the concept. Return to its economy and playtest sections when tuning progression or investigating retention.
+
 Read `references/team.md` before delegating. The Codex role prompts live in `references/roles/`. For key mechanics, visual quality, and the first minute, `references/gauntlet.md` offers an optional blind comparison method. `references/gamedesigner.md` contains idea generation techniques. Use those when they improve a concrete decision, not as compulsory ceremony.
 
 ## Tools and portability
