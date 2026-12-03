@@ -7,7 +7,7 @@ a new session and a month-long break.
 
 Commands (the project root is searched upward from the current folder, or --root):
   init <root> --name "Name"          create .studioigor/, git and studio state
-  status [--full] [--no-run]         where we are, what's open, what's next (read FIRST)
+  status [--full] [--no-run] [--no-usage]  phase and remaining Codex usage (read FIRST)
   decide "decision" --by user|agent --why "…" [--options "…"] [--phase N]
   tick "<part of the gate text>" [--phase N] [--reopen | --skip "why" | --block "why"]
   note "what was done" "what's next" session log + the "Now" block in STATE.md
@@ -485,6 +485,16 @@ def cmd_status(a) -> int:
     name = field(state, "PROJECT") or root.name
     print(f"studioigor — {name}   ({root})")
     print(f"skill: {SKILL}   (the <skill> folder in SKILL.md and references)")
+    if not a.no_usage:
+        usage = SKILL / "scripts" / "codex_limit.py"
+        if usage.is_file():
+            try:
+                result = subprocess.run([sys.executable, str(usage)], capture_output=True,
+                                        text=True, timeout=12)
+                if result.stdout.strip():
+                    print(result.stdout.strip())
+            except subprocess.TimeoutExpired:
+                print("Codex: остаток лимита недоступен; откройте Settings → Usage")
 
     # Auto-check command gates of the current phase (and of all closed ones with --full).
     ticked = []
@@ -916,6 +926,7 @@ def main() -> int:
     p = sp.add_parser("status", parents=[common])
     p.add_argument("--full", action="store_true", help="re-check gates of closed phases")
     p.add_argument("--no-run", action="store_true", help="do not run check commands")
+    p.add_argument("--no-usage", action="store_true", help="do not fetch Codex usage")
 
     p = sp.add_parser("decide", parents=[common])
     p.add_argument("decision")

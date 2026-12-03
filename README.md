@@ -22,6 +22,8 @@ A game studio inside Claude Code: from "I want to make a racing game" to a playa
 > Install the repository at `~/.codex/skills/studioigor` and work from the game
 > directory. `autopilot.py` and `envcheck.py` remain legacy Claude Code helpers
 > and are not used in Codex.
+> `studio.py status` shows remaining Codex usage and reset times with a
+> five-minute cache. For a fresh read: `python3 scripts/codex_limit.py --refresh`.
 
 ## Install in one prompt
 

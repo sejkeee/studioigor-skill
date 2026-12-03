@@ -22,6 +22,8 @@
 > Для Codex установите репозиторий в `~/.codex/skills/studioigor` и начните
 > работу из папки игры. Скрипты `autopilot.py` и `envcheck.py` остаются
 > инструментами исходной версии для Claude Code и в Codex не используются.
+> `studio.py status` показывает остаток лимита Codex и время сброса;
+> снимок кэшируется на пять минут. Отдельно: `python3 scripts/codex_limit.py --refresh`.
 
 ## Установка одним промптом
 
