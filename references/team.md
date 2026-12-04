@@ -13,6 +13,7 @@ Use the model selected for the lead for coding and creative work. A cheaper avai
 | Role | Purpose | Write access |
 | --- | --- | --- |
 | [game-designer](roles/game-designer.md) | Hooks, mechanic variants, balance, design review | Task specific tuning data in a worktree; idea/review mode is read-only |
+| [artist](roles/artist.md) | Reference intake, visual specification and production review | Assigned artwork and project art direction |
 | [art-director](roles/art-director.md) | Style review and reference collection | No game files; only an assigned reference set if needed |
 | [tech-artist](roles/tech-artist.md) | Blender assets, materials, VFX, game-frame check | Assigned asset files in a worktree |
 | [gameplay-programmer](roles/gameplay-programmer.md) | Mechanic gym, systems, tuning controls | Assigned code, scene and data files in a worktree |
