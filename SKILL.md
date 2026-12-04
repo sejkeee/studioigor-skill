@@ -35,7 +35,7 @@ Read `references/feedback-loop.md` before the first playable implementation. For
 6. **Mechanics:** use `references/mechanics.md` and `code.md`. Build the core loop first. Give each important mechanic a small playable test scene with accessible tuning. Express feel targets as measurable ranges where useful. Inspect a capture and metrics, let the user play, and lock the mechanic after feedback.
 7. **Vertical slice:** use `references/production.md`. Join proven mechanics into a short complete loop with menu, goal, result, sound, and appropriate story delivery. Let the user play it.
 8. **Content:** use `references/production.md` and `narrative.md`. Create levels or encounters as data when practical. Make adjacent units differ meaningfully and playtest each batch.
-9. **Polish:** use `references/polish-release.md`. Fix the largest observed gap each round: feel, clarity, sound, visuals, performance, or first minutes. Stop when the user accepts the result.
+9. **Polish:** use `references/polish-release.md`. Before signing off on a candidate, collect the three independent [player reports](references/playtest.md). Fix the largest observed gap each round: feel, clarity, sound, visuals, performance, or first minutes. Stop when the user accepts the result.
 10. **Release:** use `references/polish-release.md`. Check current requirements for the chosen platform, build and test, prepare assets from the game, and publish only when authorized.
 
 For incremental, idle, or clicker games, read [the incremental game design guide](references/incremental-games.md) when shaping the concept. Return to its economy and playtest sections when tuning progression or investigating retention.

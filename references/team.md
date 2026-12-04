@@ -72,6 +72,6 @@ Reviewers use `VERDICT: OK | FIXES | NOT ASSESSED` and up to five evidence-backe
 
 ## Specialist review
 
-For a key frame, look-dev scene, mechanic gym, vertical slice or release candidate, a fresh agent can review against the art bible or acceptance criteria. Give it captures, compact metrics and the bar without your intended conclusion; visual critics need no source code. Ask it to find observable problems. It returns `OK`, `FIXES`, or `NOT ASSESSED`; inability to inspect is not approval. One reviewer per milestone is enough. Its review does not replace the user's playtest.
+For a key frame, look-dev scene, mechanic gym, vertical slice or release candidate, a fresh agent can review against the art bible or acceptance criteria. Give it captures, compact metrics and the bar without your intended conclusion; visual critics need no source code. Ask it to find observable problems. It returns `OK`, `FIXES`, or `NOT ASSESSED`; inability to inspect is not approval. For release candidates also run the [three independent player sessions](playtest.md). Its review does not replace the user's playtest.
 
 Keep prompts concise: give a short context summary and only the files needed. The lead integrates findings; executors do not modify project decisions. Agents can be resumed with feedback rather than replaced when their first pass is incomplete.
