@@ -28,7 +28,7 @@ Read `references/feedback-loop.md` before the first playable implementation. For
 ## Phases
 
 1. **Idea:** use `references/interview.md`, `design.md`, and `narrative.md`. Define the player fantasy, loop, camera, controls, progression, scope, and story. Present a compact pitch for the user's direction. Propose distinctive mechanics; implement those the user chooses.
-2. **Style:** use `references/style.md`. Gather real visual references and compare a few directions. Use image generation when useful. Record the chosen palette, forms, lighting, and visual rules in `ART_BIBLE.md`.
+2. **Style:** use `references/style.md`. Gather real visual references and compare a few directions. Use image generation when useful. For every new game, the artist must create the project’s Art Bible from the actual reference files before producing visual assets. Follow the [artist workflow](references/roles/artist.md), including when one agent covers both lead and artist roles.
 3. **Platform and engine:** use `references/stack.md`. Research current platform and engine capabilities. Explain the tradeoffs for this game and record the choice in `TECH.md`. Follow any active project rules about stack or repository layout.
 4. **Environment:** use `references/codex-environment.md`. Install and verify only tools needed for the chosen game. Record working RUN, TEST, BUILD, CAPTURE, optional CHECK, and EDITOR commands in `ENV.md`. `studio.py verify` runs TEST, optional CHECK, and CAPTURE.
 5. **Assets and look development:** use `references/assets.md`. Plan assets and licenses. First block timing, camera and interaction with simple placeholders. Then make a representative scene in the intended quality and capture it before producing many assets.
